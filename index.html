@@ -45,7 +45,8 @@ h1{font-size:28px;font-weight:700}
 h2{font-size:20px;font-weight:600}
 h3{font-size:15px;font-weight:600}
 p{margin:0}
-.stack{display:flex;flex-direction:column;gap:16px}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.stack > *{min-width:0;max-width:100%}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px}
 .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
 .muted{color:var(--muted)}
@@ -106,12 +107,12 @@ footer.actions .wrap{display:flex;gap:10px;padding-block:10px;flex-wrap:wrap;ali
 .score{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 .score .big{font-size:56px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
 .score .big small{font-size:18px;color:var(--muted);font-weight:500}
-.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px}
+.pill{display:inline-block;align-self:flex-start;padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px}
 .pill.pass{background:var(--ok-soft);color:var(--ok)}
 .pill.fail{background:var(--bad-soft);color:var(--bad)}
-.bar{height:8px;border-radius:4px;background:var(--code-bg);border:1px solid var(--line);overflow:hidden;min-width:80px}
-.bar > span{display:block;height:100%;background:var(--accent)}
-.bar.weak > span{background:var(--bad)}
+.meter{height:8px;border-radius:4px;background:var(--code-bg);border:1px solid var(--line);overflow:hidden;min-width:80px}
+.meter > span{display:block;height:100%;background:var(--accent)}
+.meter.weak > span{background:var(--bad)}
 .rev{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
 .rev.right{border-left:4px solid var(--ok)}
 .rev.wrong{border-left:4px solid var(--bad)}
@@ -473,7 +474,7 @@ function renderResults(){
     </div>
     <div class="card stack"><h2>Score by topic</h2>
       <div class="tablebox"><table><thead><tr><th>Skill area</th><th class="num">Score</th><th style="width:30%"></th></tr></thead><tbody>
-      ${topics.map(t=>`<tr><td>${esc(TOPICS[t.k].n)}</td><td class="num">${t.s.toFixed(1)} / ${t.n} · ${Math.round(t.p*100)}%</td><td><div class="bar ${t.p<0.7?"weak":""}"><span style="width:${Math.round(t.p*100)}%"></span></div></td></tr>`).join("")}
+      ${topics.map(t=>`<tr><td>${esc(TOPICS[t.k].n)}</td><td class="num">${t.s.toFixed(1)} / ${t.n} · ${Math.round(t.p*100)}%</td><td><div class="meter ${t.p<0.7?"weak":""}"><span style="width:${Math.round(t.p*100)}%"></span></div></td></tr>`).join("")}
       </tbody></table></div></div>
     <div class="stack">
       <div class="row" style="justify-content:space-between"><h2>Answer review</h2>
