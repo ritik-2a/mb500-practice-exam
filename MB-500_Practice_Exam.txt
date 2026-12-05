@@ -1,0 +1,792 @@
+=====================================================================
+   MB-500 PRACTICE EXAM (UNOFFICIAL)
+   Microsoft Dynamics 365: Finance and Operations Apps Developer
+=====================================================================
+
+IMPORTANT
+---------
+These are ORIGINAL practice questions written to match the format,
+question types and topic areas of the real MB-500 exam. They are NOT
+real exam questions (those are protected by the Microsoft exam NDA).
+
+REAL EXAM AT A GLANCE (check the official exam page before you book)
+-------------------------------------------------------------------
+- Number of questions : usually 40-60
+- Time                : about 100 minutes
+- Passing score       : 700 out of 1000 (scaled score)
+- Open book           : you can open Microsoft Learn during the exam
+                        (but it is slow, so use it only to confirm facts)
+- Question types you will see:
+    1. Single answer (multiple choice)
+    2. Multiple answers ("Choose TWO / THREE")
+    3. Drag and drop / put steps in order
+    4. Hotspot / code completion (pick values from dropdowns in code)
+    5. Yes / No statement series (you CANNOT go back to these)
+    6. Case study (a long scenario with several questions; once you
+       leave the case study section you cannot return)
+
+TOPIC WEIGHTING (approximate, from the official study guide)
+------------------------------------------------------------
+- Plan architecture and solution design ............ 10-15%
+- Apply developer tools ............................. 10-15%
+- Design and develop AOT elements ................... 15-20%
+- Develop and test code ............................. 15-20%
+- Implement reporting ............................... 10-15%
+- Integrate and manage data solutions ............... 10-15%
+- Implement security and optimize performance ....... 10-15%
+
+HOW TO USE THIS FILE
+--------------------
+Set a 100-minute timer. Write your answers on paper. The answer key
+with explanations is at the END of the file. Don't scroll down early.
+
+Total in this practice exam: 50 questions + 5 case study questions = 55
+
+
+=====================================================================
+SECTION 1 - PLAN ARCHITECTURE AND SOLUTION DESIGN
+=====================================================================
+
+Q1. [Single answer]
+You need to add a new field named "LoyaltyTier" to the standard
+CustTable table. The solution must follow Microsoft's recommended
+approach and allow easy updates to new versions.
+What should you do?
+
+  A. Modify CustTable directly in the Application Suite model.
+  B. Create a table extension of CustTable in your own model.
+  C. Create a new table that extends CustTable through table inheritance.
+  D. Create a new table and copy all CustTable fields into it.
+
+
+Q2. [Multiple answers - choose THREE]
+Which of the following are standard packages in the Finance and
+operations application stack?
+
+  A. Application Platform
+  B. Application Foundation
+  C. Application Suite
+  D. Customer Engagement Platform
+  E. Dataverse Core
+
+
+Q3. [Drag and drop - put in order]
+You need to create a new extension model in Visual Studio.
+Put these steps in the correct order:
+
+  a. Select "Create new package".
+  b. Select the packages that your model references (for example,
+     ApplicationSuite).
+  c. Open Extensions > Dynamics 365 > Model Management > Create model.
+  d. Enter the model name, publisher and layer.
+  e. Finish the wizard and create a new project for the model.
+
+
+Q4. [Yes / No series]
+For each statement, select Yes if it is true, otherwise No.
+
+  4.1 A package can contain more than one model.                Yes / No
+  4.2 To use elements from another package, your package must
+      reference that package.                                   Yes / No
+  4.3 An extension model can overlayer (directly change) code
+      in Application Suite.                                     Yes / No
+
+
+Q5. [Single answer]
+Before go-live, you must produce a report that runs best-practice
+checks against your customizations so they can be reviewed.
+Which report should you generate?
+
+  A. Trace Parser report
+  B. Customization Analysis Report (CAR)
+  C. Database synchronization log
+  D. Lifecycle Services usage report
+
+
+Q6. [Single answer]
+Your team needs an environment for user acceptance testing that is
+similar to production and uses the multi-box (Tier-2) architecture.
+Which environment type should you request?
+
+  A. Cloud-hosted development environment (Tier-1)
+  B. Unified developer environment
+  C. Standard acceptance test / sandbox (Tier-2 or higher)
+  D. Local developer VM
+
+
+=====================================================================
+SECTION 2 - APPLY DEVELOPER TOOLS
+=====================================================================
+
+Q7. [Multiple answers - choose TWO]
+You add a new field to a table extension. You must make sure the
+field exists in the database. Which TWO actions are required?
+
+  A. Build the model.
+  B. Synchronize the database.
+  C. Restart the SQL Server service.
+  D. Run the Customization Analysis Report.
+  E. Deploy SSRS reports.
+
+
+Q8. [Single answer]
+A batch job in your development environment returns wrong results.
+You need to step through the X++ code while the batch job runs.
+What should you do?
+
+  A. Set a breakpoint and attach the Visual Studio debugger to the
+     Batch.exe process.
+  B. Set a breakpoint and attach the debugger to w3wp.exe only.
+  C. Use Trace Parser.
+  D. Add info() statements and run the job in production.
+
+
+Q9. [Single answer]
+Users say that a specific sales posting scenario is slow. You need
+to find which X++ methods and SQL statements take the most time.
+Which tool should you use?
+
+  A. Performance timer only
+  B. Trace capture and Trace Parser
+  C. Best practice checker
+  D. Element designer
+
+
+Q10. [Drag and drop - put in order]
+You need to move your code from a development environment to a
+Tier-2 sandbox. Put the steps in order:
+
+  a. Upload the deployable package to the LCS Asset library.
+  b. Build the code (for example, in an Azure DevOps pipeline).
+  c. Create a deployable package from the build.
+  d. Apply the package to the sandbox environment.
+
+
+Q11. [Single answer]
+You need to build deployable packages automatically every time code
+is checked in to Azure DevOps, without maintaining a dedicated build
+VM. What should you use?
+
+  A. A Tier-1 build environment from LCS
+  B. Azure Pipelines with Microsoft-hosted agents and the Finance and
+     operations NuGet packages / build tasks
+  C. A PowerShell script on your own laptop
+  D. The Data management workspace
+
+
+Q12. [Single answer]
+After a build, where in Visual Studio do you review best-practice
+warnings for your model?
+
+  A. Solution Explorer
+  B. Error List
+  C. Application Explorer
+  D. Properties window
+
+
+=====================================================================
+SECTION 3 - DESIGN AND DEVELOP AOT ELEMENTS
+=====================================================================
+
+Q13. [Single answer]
+Ten different tables will store a "Vendor rating code". The label,
+help text and string length must be the same everywhere.
+What should you create first?
+
+  A. A base enum
+  B. An extended data type (EDT)
+  C. A field group
+  D. A table map
+
+
+Q14. [Matching]
+Match each form requirement to the correct form pattern.
+
+  Requirements:
+   14.1 A form to maintain module parameters with many tabs/sections.
+   14.2 A form to maintain a simple setup list with a few fields.
+   14.3 A form for a main entity (like customers) with a list and a
+        full details view.
+
+  Patterns:
+   A. Details Master
+   B. Simple List
+   C. Table of Contents
+
+
+Q15. [Single answer]
+A header table has related line records. Users must NOT be able to
+delete a header if lines exist for it. Which delete action should
+you use on the relation?
+
+  A. None
+  B. Cascade
+  C. Restricted
+  D. Cascade + Restricted
+
+
+Q16. [Matching]
+Match each table to the correct TableGroup property value.
+
+  Tables:
+   16.1 A table that stores sales order lines
+   16.2 A table that stores customer master records
+   16.3 A table that stores one record of module setup values
+   16.4 A table that stores customer groups
+
+  TableGroup values:
+   A. Main
+   B. Transaction
+   C. Parameter
+   D. Group
+
+
+Q17. [Matching]
+Match the menu item type to what it normally opens.
+
+   17.1 Display menu item
+   17.2 Output menu item
+   17.3 Action menu item
+
+   A. A class (runs a process)
+   B. A form
+   C. A report
+
+
+Q18. [Single answer]
+When a user opens the lookup (dropdown) of a field, you want to
+control which columns are shown. Which field group should you set?
+
+  A. AutoReport
+  B. AutoLookup
+  C. AutoIdentification
+  D. Overview
+
+
+Q19. [Single answer]
+You need to make sure the combination of ItemId and InventLocationId
+is unique in a new table. What should you do?
+
+  A. Create an index with AllowDuplicates = Yes.
+  B. Create an index with AllowDuplicates = No.
+  C. Add both fields to the AutoReport field group.
+  D. Set the Mandatory property on both fields.
+
+
+Q20. [Single answer]
+You create a new base table "Vehicle" and two tables "Car" and
+"Truck" that share Vehicle's fields and add their own.
+What should you set?
+
+  A. SupportInheritance = Yes on Vehicle, and Extends = Vehicle on Car
+     and Truck
+  B. A table map between the three tables
+  C. A view that joins the three tables
+  D. TableType = TempDB on Vehicle
+
+
+=====================================================================
+SECTION 4 - DEVELOP AND TEST CODE
+=====================================================================
+
+Q21. [Hotspot / code completion]
+You need to add logic that runs BEFORE the standard
+SalesTable.insert() method. Complete the code by choosing the
+correct value for each blank.
+
+    [ __(1)__ (tableStr(SalesTable))]
+    __(2)__ class SalesTable_Extension
+    {
+        public void insert()
+        {
+            this.MyCustomField = "X";
+            __(3)__ insert();
+        }
+    }
+
+  Blank (1): A. ExtensionOf     B. ExtendsOf     C. SubscribesTo
+  Blank (2): A. public          B. final         C. abstract
+  Blank (3): A. super           B. this          C. next
+
+
+Q22. [Single answer]
+You need to stop a CustTable record from being saved when a custom
+condition is false, using an event handler (not Chain of Command).
+Which event should you subscribe to?
+
+  A. DataEventType::Inserted
+  B. DataEventType::ValidatedWrite
+  C. DataEventType::Deleted
+  D. FormEventType::Closing
+
+
+Q23. [Yes / No series]
+For each statement about Chain of Command (CoC), select Yes or No.
+
+  23.1 You can wrap public and protected methods.               Yes / No
+  23.2 You can wrap private methods.                            Yes / No
+  23.3 In a wrapper method you must always call next, unless
+       the base method is marked [Replaceable].                 Yes / No
+  23.4 An extension class can add new methods and new member
+       variables.                                               Yes / No
+
+
+Q24. [Single answer]
+You need to update the CustGroup field on about one million CustTable
+records in the fastest way. What should you use?
+
+  A. A while select forupdate loop that calls update() on each record
+  B. update_recordset
+  C. A form data source refresh
+  D. A query run with QueryRun.next() and update()
+
+
+Q25. [Hotspot / code completion]
+Complete the code to update one record safely.
+
+    CustTable custTable;
+
+    __(1)__;
+    select __(2)__ custTable where custTable.AccountNum == "US-001";
+    custTable.CreditMax = 50000;
+    custTable.update();
+    __(3)__;
+
+  Blank (1): A. ttsbegin     B. ttsabort    C. startTransaction
+  Blank (2): A. firstonly   B. forupdate   C. crosscompany
+  Blank (3): A. ttscommit   B. ttsend      C. commit
+
+
+Q26. [Yes / No series]
+About exception handling in X++:
+
+  26.1 Inside a transaction (ttsbegin), most exceptions are caught
+       only by a try/catch OUTSIDE the outermost transaction.   Yes / No
+  26.2 UpdateConflict and DuplicateKeyException can be caught
+       inside a transaction.                                    Yes / No
+  26.3 The "retry" statement can be used in a catch block to
+       run the try block again.                                 Yes / No
+
+
+Q27. [Matching]
+You build a batch process with the SysOperation framework.
+Match each class to its role.
+
+   27.1 Data contract class
+   27.2 Service class
+   27.3 Controller class
+
+   A. Holds the business logic that runs
+   B. Holds the parameters shown in the dialog
+      ([DataContractAttribute], [DataMemberAttribute])
+   C. Starts the operation and decides how it runs
+      (synchronous, batch, etc.)
+
+
+Q28. [Single answer]
+You write a unit test class that extends SysTestCase. What must you
+add so a method is recognized as a test?
+
+  A. Start the method name with "check"
+  B. Add the [SysTestMethod] attribute
+  C. Make the method static
+  D. Add the [Hookable(false)] attribute
+
+
+Q29. [Hotspot / code completion]
+Complete the code that filters customers by customer group "10".
+
+    Query query = new Query();
+    QueryBuildDataSource qbds = query.addDataSource(__(1)__(CustTable));
+    qbds.addRange(__(2)__(CustTable, CustGroup)).value(__(3)__("10"));
+
+  Blank (1): A. tableNum     B. tableStr    C. classNum
+  Blank (2): A. fieldStr     B. fieldNum    C. fieldId
+  Blank (3): A. queryValue   B. strFmt      C. any2Str
+
+
+Q30. [Single answer]
+You need a new number sequence reference for a custom field in the
+Accounts receivable module. What should you do?
+
+  A. Change the standard NumberSeqModuleCustomer class directly.
+  B. Use Chain of Command on NumberSeqModuleCustomer.loadModule() to
+     add the new reference, then run the number sequence wizard / set
+     up the reference.
+  C. Create a new number sequence table.
+  D. Hard-code the next number in the insert() method.
+
+
+=====================================================================
+SECTION 5 - IMPLEMENT REPORTING
+=====================================================================
+
+Q31. [Matching]
+Match each SSRS report component to its purpose.
+
+   31.1 Report data provider (RDP) class
+   31.2 Data contract class
+   31.3 Controller class
+
+   A. Defines the report parameters
+   B. Fills the temporary table with data for the report
+   C. Runs the report and can change the contract/query before it runs
+
+
+Q32. [Single answer]
+An RDP class must process a large amount of data. Which table type
+is recommended for the temporary table?
+
+  A. Regular
+  B. InMemory
+  C. TempDB
+
+
+Q33. [Single answer]
+You changed the design of an SSRS report in Visual Studio.
+Users still see the old design. What should you do?
+
+  A. Synchronize the database.
+  B. Deploy the report (for example, right-click > Deploy Reports).
+  C. Restart Visual Studio.
+  D. Refresh the data entity list.
+
+
+Q34. [Single answer]
+Business users need to change the layout of a government electronic
+file (XML/TXT) many times a year, without a developer.
+What should you recommend?
+
+  A. A new SSRS report
+  B. Electronic Reporting (ER)
+  C. A custom X++ class that writes the file
+  D. A Power BI report
+
+
+Q35. [Single answer]
+On a workspace, you need a tile that shows the number of open
+purchase orders. What should you do?
+
+  A. Create a Tile element linked to a menu item and query, and show
+     the count on the tile.
+  B. Create an SSRS report.
+  C. Create a new data entity.
+  D. Create a batch job that emails the count.
+
+
+Q36. [Single answer]
+The analytics team needs F&O table data in Azure Data Lake / Fabric
+in near real time for Power BI. What is the current recommended
+approach?
+
+  A. Entity store with BYOD
+  B. Azure Synapse Link for Dataverse / Link to Microsoft Fabric
+  C. Export each table to Excel daily
+  D. SSRS subscriptions
+
+
+=====================================================================
+SECTION 6 - INTEGRATE AND MANAGE DATA SOLUTIONS
+=====================================================================
+
+Q37. [Multiple answers - choose TWO]
+You created a data entity and need to call it from an external app
+using OData. Which TWO properties must you set?
+
+  A. IsPublic = Yes
+  B. PublicEntityName and PublicCollectionName
+  C. TableType = TempDB
+  D. DataManagementEnabled = No
+
+
+Q38. [Drag and drop - put in order]
+You create a custom service. Put the steps in order:
+
+  a. Create a service class with public methods (operations).
+  b. Create a Service element that points to the class and add the
+     operations.
+  c. Create a Service group and add the service to it.
+  d. Build, and call it at /api/services/<group>/<service>/<operation>.
+
+
+Q39. [Single answer]
+An external system must be notified every time a vendor invoice is
+posted. The solution should use a standard, low-code mechanism.
+What should you use?
+
+  A. Business events (for example, to Azure Service Bus or Power
+     Automate)
+  B. A batch job that runs every minute and checks for new invoices
+  C. SSRS email subscriptions
+  D. Database triggers in SQL
+
+
+Q40. [Single answer]
+Customer records must be kept in sync in near real time, both ways,
+between Finance and operations and Dataverse (Dynamics 365 Sales).
+What should you use?
+
+  A. Virtual entities only
+  B. Dual-write
+  C. Recurring data jobs once a day
+  D. BYOD
+
+
+Q41. [Single answer]
+A partner sends sales order headers and lines together in ONE XML
+file. You need one entity to import both. What should you create?
+
+  A. Two separate data entities
+  B. A composite data entity
+  C. An aggregate measurement
+  D. A table map
+
+
+Q42. [Single answer]
+An external application on a schedule drops a file every hour that
+must be imported through the Data management framework, without
+manual steps. What should you use?
+
+  A. Recurring integrations (recurring data jobs)
+  B. Excel add-in
+  C. Office templates
+  D. Manual import project each time
+
+
+Q43. [Drag and drop - put in order]
+An external app must call F&O OData securely. Put the steps in order:
+
+  a. Register an app in Microsoft Entra ID and create a secret or
+     certificate.
+  b. In F&O, add the app's client ID on the "Microsoft Entra
+     applications" page and map it to a user.
+  c. The app gets an OAuth token from Microsoft Entra ID.
+  d. The app calls the OData endpoint with the token.
+
+
+=====================================================================
+SECTION 7 - IMPLEMENT SECURITY AND OPTIMIZE PERFORMANCE
+=====================================================================
+
+Q44. [Drag and drop - put in order]
+Order the security elements from HIGHEST to LOWEST level:
+
+  a. Privilege
+  b. Role
+  c. Duty
+  d. Permission / entry point (menu item, table, etc.)
+
+
+Q45. [Single answer]
+You created a new form and display menu item. Warehouse clerks need
+view-only access. Following best practice, what should you do?
+
+  A. Give all clerks the System administrator role.
+  B. Create a privilege with the menu item as an entry point (Read
+     access), add it to a duty, and add the duty to the clerk role.
+  C. Add the menu item directly to the user in Users form.
+  D. Turn off security on the form.
+
+
+Q46. [Single answer]
+Users must only see purchase orders for the sites they are assigned
+to. Which feature should you use?
+
+  A. Field group
+  B. Extensible Data Security (XDS) policy
+  C. Configuration key
+  D. Record-level caching
+
+
+Q47. [Multiple answers - choose THREE]
+Which practices improve X++ query performance?
+
+  A. Select only the fields you need (field lists).
+  B. Use "firstonly" when you need only one record.
+  C. Use exists join instead of a nested while select when you only
+     check that related records exist.
+  D. Call select inside a loop for every line.
+  E. Disable all indexes on the table.
+
+
+Q48. [Single answer]
+You need to insert 50,000 records into a table from X++ efficiently,
+while still supporting different records per row. What should you use?
+
+  A. insert() inside a while loop
+  B. RecordInsertList (or RecordSortedList)
+  C. A form data source
+  D. update_recordset
+
+
+Q49. [Single answer]
+A new feature you built must only appear when a specific license
+or configuration is turned on. Which element should you use on the
+fields and menu items?
+
+  A. Security key
+  B. Configuration key
+  C. Field group
+  D. Label file
+
+
+Q50. [Single answer]
+A parameter table is read very often and rarely changes. Which
+CacheLookup value is commonly used for such small, static tables?
+
+  A. None
+  B. NotInTTS
+  C. EntireTable (or Found)
+  D. FoundAndEmpty only on transaction tables
+
+
+=====================================================================
+SECTION 8 - CASE STUDY: CONTOSO FABRICATION
+=====================================================================
+(In the real exam, once you leave a case study you cannot go back.)
+
+BACKGROUND
+Contoso Fabrication makes metal parts. It uses Dynamics 365 Finance
+and Supply Chain Management in the cloud.
+
+CURRENT ENVIRONMENT
+- One production environment, one Tier-2 sandbox and three
+  developer environments.
+- Source code is stored in Azure DevOps.
+- A third-party warehouse system (WMS) runs on-premises.
+
+REQUIREMENTS
+R1. Add a "Quality grade" field (values A, B, C) to released products.
+    The field must appear on the Released products form.
+R2. When a production order is ended, the WMS must be notified
+    immediately.
+R3. The WMS sends product receipt files every 30 minutes; these must
+    be imported automatically.
+R4. Quality inspectors must only edit the "Quality grade" field and
+    view released products. They must not create products.
+R5. A printable "Quality certificate" document is needed per
+    production order, with parameters for the order number and
+    language.
+R6. Changes must not block future Microsoft updates.
+
+CS1. [Single answer] Which solution meets R1 and R6 with the least
+     effort?
+  A. A new base enum "QualityGrade" and a table extension on
+     EcoResProduct / InventTable with a new field, plus a form
+     extension to show it
+  B. Overlayer InventTable and the form
+  C. A new table and a new form only
+  D. A data entity only
+
+CS2. [Single answer] Which solution meets R2?
+  A. A custom business event fired when the production order is ended
+  B. A daily batch job
+  C. An SSRS report e-mailed to WMS
+  D. Dual-write
+
+CS3. [Single answer] Which solution meets R3?
+  A. Recurring integration using a data entity for product receipts
+  B. Users import the file manually in Excel
+  C. Electronic Reporting format
+  D. A virtual entity
+
+CS4. [Single answer] Which solution meets R4?
+  A. Give inspectors the Product information manager role
+  B. Create a new role with a duty containing a privilege that grants
+     Read on the form and Update on only the needed field (using
+     field-level permission), and no Create rights
+  C. Use an XDS policy only
+  D. Give inspectors System administrator for one day
+
+CS5. [Single answer] Which solution meets R5?
+  A. An SSRS report with an RDP class, a contract class with
+     ProductionOrderId and language parameters, and a controller
+  B. A Power BI dashboard
+  C. A workspace tile
+  D. A business event
+
+
+=====================================================================
+=====================================================================
+                    ANSWER KEY WITH EXPLANATIONS
+              (stop here if you have not finished!)
+=====================================================================
+=====================================================================
+
+Q1.  B - Extensions are the only supported way to change standard
+         objects. Overlayering of Microsoft models is locked.
+Q2.  A, B, C - Platform, Foundation and Suite are the standard stack.
+Q3.  c, d, a, b, e
+Q4.  4.1 Yes  4.2 Yes  4.3 No (extension models cannot overlayer).
+Q5.  B - CAR runs best-practice rules and is generated from the
+         command line (xppbp.exe).
+Q6.  C - Tier-2+ sandboxes are multi-box, like production.
+Q7.  A, B
+Q8.  A - Batch code runs in Batch.exe, not in the web process.
+Q9.  B - Trace capture then analyze in Trace Parser.
+Q10. b, c, a, d
+Q11. B
+Q12. B
+Q13. B - EDTs give one label, help text and size used everywhere.
+Q14. 14.1 C (Table of Contents), 14.2 B (Simple List),
+     14.3 A (Details Master)
+Q15. C - Restricted blocks delete if related records exist.
+Q16. 16.1 B, 16.2 A, 16.3 C, 16.4 D
+Q17. 17.1 B, 17.2 C, 17.3 A
+Q18. B - AutoLookup controls lookup columns.
+Q19. B - A unique index (AllowDuplicates = No).
+Q20. A
+Q21. (1) A ExtensionOf   (2) B final   (3) C next
+     Code before "next" runs before the standard logic.
+Q22. B - ValidatedWrite; cast args to ValidateEventArgs and call
+         parmValidateResult(false).
+Q23. 23.1 Yes  23.2 No  23.3 Yes  23.4 Yes
+Q24. B - update_recordset is set-based: one SQL statement.
+         (It can fall back to row-by-row if update() is overridden;
+         use skipDataMethods(true) when appropriate.)
+Q25. (1) A ttsbegin  (2) B forupdate  (3) A ttscommit
+Q26. 26.1 Yes  26.2 Yes  26.3 Yes
+Q27. 27.1 B, 27.2 A, 27.3 C
+Q28. B
+Q29. (1) A tableNum  (2) B fieldNum  (3) A queryValue
+Q30. B
+Q31. 31.1 B, 31.2 A, 31.3 C
+Q32. C - TempDB tables perform better for large data and joins.
+Q33. B
+Q34. B - ER formats are configured by functional users.
+Q35. A
+Q36. B - Export to Data Lake / entity store approaches are being
+         replaced by Synapse Link and Link to Fabric.
+Q37. A, B
+Q38. a, b, c, d
+Q39. A
+Q40. B - Dual-write = near real-time, bidirectional, physical copy.
+         Virtual entities = read data in place, no copy.
+Q41. B
+Q42. A
+Q43. a, b, c, d
+Q44. b (Role), c (Duty), a (Privilege), d (Permission)
+Q45. B - least privilege; never assign permissions directly to users.
+Q46. B - XDS filters rows based on a policy query.
+Q47. A, B, C
+Q48. B - RecordInsertList sends inserts in batches.
+Q49. B - Configuration keys turn features on/off; security keys are
+         the old (AX 2012) way.
+Q50. C
+CS1. A
+CS2. A
+CS3. A
+CS4. B
+CS5. A
+
+SCORING (rough guide)
+---------------------
+Count each question as 1 point (each sub-statement in Yes/No and
+matching questions = part of a point; give full point only if all
+parts are right).
+  45+ / 55  : ready to book the exam
+  38-44     : close, review your weak sections
+  below 38  : study the Microsoft Learn MB-500 paths again
+
+Official study guide:
+https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/mb-500

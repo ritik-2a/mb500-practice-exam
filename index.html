@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>MB-500 Practice Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: exam-console — fixed top bar (timer), single question column, bottom action bar; review grid + results as separate views */
+:root{
+  --bg:#F2F4F8; --surface:#FFFFFF; --fg:#18202F; --muted:#5A6478; --line:#D7DCE6;
+  --accent:#2647A8; --on-accent:#FFFFFF; --accent-soft:#E3E9F8;
+  --ok:#1D7349; --ok-soft:#DFF1E6; --bad:#B3261E; --bad-soft:#FBE5E3; --warn:#8F5D00; --warn-soft:#FAEFD6;
+  --code-bg:#EEF1F6;
+  --font-ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-code:"IBM Plex Mono",ui-monospace,Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F131B; --surface:#171E2C; --fg:#E5E9F1; --muted:#98A2B6; --line:#2A3345;
+  --accent:#8EA9F4; --on-accent:#0D1322; --accent-soft:#1D2946;
+  --ok:#5DC48E; --ok-soft:#14301F; --bad:#F18D84; --bad-soft:#3A1B19; --warn:#E3B35A; --warn-soft:#382B12;
+  --code-bg:#111725; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F131B; --surface:#171E2C; --fg:#E5E9F1; --muted:#98A2B6; --line:#2A3345;
+  --accent:#8EA9F4; --on-accent:#0D1322; --accent-soft:#1D2946;
+  --ok:#5DC48E; --ok-soft:#14301F; --bad:#F18D84; --bad-soft:#3A1B19; --warn:#E3B35A; --warn-soft:#382B12;
+  --code-bg:#111725; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-ui);font-size:15px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{font-weight:600;letter-spacing:.01em}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.spacer{flex:1}
+.timer{font-variant-numeric:tabular-nums;font-family:var(--font-code);font-size:15px;padding:4px 10px;border:1px solid var(--line);border-radius:6px}
+.timer.low{color:var(--bad);border-color:var(--bad)}
+.counter{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+main .wrap{padding-block:24px 120px}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h1{font-size:28px;font-weight:700}
+h2{font-size:20px;font-weight:600}
+h3{font-size:15px;font-weight:600}
+p{margin:0}
+.stack{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fact{border:1px solid var(--line);border-radius:6px;padding:12px}
+.fact b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.fact span{font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablebox{overflow-x:auto}
+ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 14px;min-height:38px}
+button:hover{border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+button.danger{border-color:var(--bad);color:var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.flagged{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.qtype{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.qtext{font-size:16px;white-space:pre-line}
+.opts{display:flex;flex-direction:column;gap:8px}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--surface)}
+label.opt:hover{border-color:var(--accent)}
+label.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+label.opt input{margin-top:4px;accent-color:var(--accent)}
+label.opt .l{font-weight:600;min-width:1.2em}
+.order{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.order li{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.order li .pos{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600;min-width:1.4em}
+.order li .t{flex:1;min-width:0}
+.order li button{min-height:32px;padding:4px 10px}
+.yn{display:grid;grid-template-columns:1fr auto auto;gap:0}
+.yn > div{padding:10px 8px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.yn .h{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.yn .c{justify-content:center;min-width:56px}
+.match{display:flex;flex-direction:column;gap:10px}
+.match .m{display:grid;grid-template-columns:1fr minmax(0,260px);gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:6px}
+select{font:inherit;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);max-width:100%}
+pre.code{background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:14px;font-family:var(--font-code);font-size:13.5px;line-height:1.8;overflow-x:auto;margin:0}
+pre.code select{font-family:var(--font-code);font-size:13px;padding:2px 4px;border-color:var(--accent)}
+.scenario{background:var(--code-bg);border:1px solid var(--line);border-radius:8px}
+.scenario summary{padding:12px 16px;cursor:pointer;font-weight:600}
+.scenario .body{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+footer.actions{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
+footer.actions .wrap{display:flex;gap:10px;padding-block:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.cell{position:relative;min-height:44px;padding:4px;font-variant-numeric:tabular-nums;font-weight:600}
+.cell.ans{background:var(--accent-soft);border-color:var(--accent)}
+.cell.flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-2px;margin-right:6px}
+.legend i.a{background:var(--accent-soft);border-color:var(--accent)}
+.legend i.f{background:var(--warn);border-radius:50%;border:0;width:8px;height:8px;vertical-align:1px}
+.notice{border:1px solid var(--warn);background:var(--warn-soft);color:var(--fg);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.score{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.score .big{font-size:56px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.score .big small{font-size:18px;color:var(--muted);font-weight:500}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px}
+.pill.pass{background:var(--ok-soft);color:var(--ok)}
+.pill.fail{background:var(--bad-soft);color:var(--bad)}
+.bar{height:8px;border-radius:4px;background:var(--code-bg);border:1px solid var(--line);overflow:hidden;min-width:80px}
+.bar > span{display:block;height:100%;background:var(--accent)}
+.bar.weak > span{background:var(--bad)}
+.rev{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.rev.right{border-left:4px solid var(--ok)}
+.rev.wrong{border-left:4px solid var(--bad)}
+.rev.part{border-left:4px solid var(--warn)}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px}
+.tag.right{background:var(--ok-soft);color:var(--ok)}
+.tag.wrong{background:var(--bad-soft);color:var(--bad)}
+.tag.part{background:var(--warn-soft);color:var(--warn)}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;min-width:0;white-space:pre-line}
+.ex{font-size:14px;background:var(--code-bg);border-radius:6px;padding:10px 12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:34px}
+.seg button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+@media (max-width:560px){
+  .match .m{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}
+  .kv dt{margin-top:4px}
+  h1{font-size:23px}
+  .score .big{font-size:44px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="wrap">
+  <div class="brand">MB-500 Practice Exam<small>Finance and Operations Apps Developer · unofficial</small></div>
+  <div class="spacer"></div>
+  <span class="counter" id="counter"></span>
+  <span class="timer" id="timer" hidden>100:00</span>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer class="actions" id="actions" hidden><div class="wrap" id="actionsInner"></div></footer>
+
+<script>
+const TOPICS={
+  arch:{n:"Plan architecture and solution design",w:"10–15%"},
+  tools:{n:"Apply developer tools",w:"10–15%"},
+  aot:{n:"Design and develop AOT elements",w:"15–20%"},
+  code:{n:"Develop and test code",w:"15–20%"},
+  report:{n:"Implement reporting",w:"10–15%"},
+  integ:{n:"Integrate and manage data solutions",w:"10–15%"},
+  sec:{n:"Implement security and optimize performance",w:"10–15%"},
+  case:{n:"Case study: Contoso Fabrication",w:"—"}
+};
+const TYPE_LABEL={single:"Single answer",multi:"Multiple answers",order:"Put in order",yesno:"Yes / No series",match:"Matching",code:"Code completion"};
+
+const Q=[
+// ---- Architecture
+{id:"Q1",t:"arch",type:"single",q:"You need to add a new field named LoyaltyTier to the standard CustTable table. The solution must follow Microsoft's recommended approach and allow easy updates to new versions.\n\nWhat should you do?",o:["Modify CustTable directly in the Application Suite model.","Create a table extension of CustTable in your own model.","Create a new table that extends CustTable through table inheritance.","Create a new table and copy all CustTable fields into it."],a:1,ex:"Extensions are the only supported way to change standard objects. Overlayering Microsoft's models is locked in the cloud versions."},
+{id:"Q2",t:"arch",type:"multi",pick:3,q:"Which of the following are standard packages in the Finance and operations application stack?",o:["Application Platform","Application Foundation","Application Suite","Customer Engagement Platform","Dataverse Core"],a:[0,1,2],ex:"The stack is Application Platform → Application Foundation → Application Suite. Dataverse and Customer Engagement are separate products."},
+{id:"Q3",t:"arch",type:"order",q:"You need to create a new extension model in Visual Studio. Put the steps in the correct order.",items:["Open Extensions > Dynamics 365 > Model Management > Create model.","Enter the model name, publisher and layer.","Select \"Create new package\".","Select the packages that your model references (for example, ApplicationSuite).","Finish the wizard and create a new project for the model."],ex:"Create new package is what makes it an extension model. Choosing an existing package would place the model inside that package."},
+{id:"Q4",t:"arch",type:"yesno",q:"For each statement, select Yes if it is true, otherwise No.",s:[["A package can contain more than one model.",true],["To use elements from another package, your package must reference that package.",true],["An extension model can overlayer (directly change) code in Application Suite.",false]],ex:"Packages group models and are the unit of compilation and deployment. Extension models can only add or extend, never overlayer."},
+{id:"Q5",t:"arch",type:"single",q:"Before go-live, you must produce a report that runs best-practice checks against your customizations so they can be reviewed.\n\nWhich report should you generate?",o:["Trace Parser report","Customization Analysis Report (CAR)","Database synchronization log","Lifecycle Services usage report"],a:1,ex:"The CAR is an Excel workbook of best-practice results, generated from the command line with xppbp.exe."},
+{id:"Q6",t:"arch",type:"single",q:"Your team needs an environment for user acceptance testing that is similar to production and uses the multi-box (Tier-2) architecture.\n\nWhich environment type should you request?",o:["Cloud-hosted development environment (Tier-1)","Unified developer environment","Standard acceptance test / sandbox (Tier-2 or higher)","Local developer VM"],a:2,ex:"Tier-2+ sandboxes are multi-box like production. Tier-1 and developer environments are single-box."},
+// ---- Tools
+{id:"Q7",t:"tools",type:"multi",pick:2,q:"You add a new field to a table extension. You must make sure the field exists in the database.\n\nWhich TWO actions are required?",o:["Build the model.","Synchronize the database.","Restart the SQL Server service.","Run the Customization Analysis Report.","Deploy SSRS reports."],a:[0,1],ex:"Build compiles the metadata; database synchronization creates the column in SQL."},
+{id:"Q8",t:"tools",type:"single",q:"A batch job in your development environment returns wrong results. You need to step through the X++ code while the batch job runs.\n\nWhat should you do?",o:["Set a breakpoint and attach the Visual Studio debugger to the Batch.exe process.","Set a breakpoint and attach the debugger to w3wp.exe only.","Use Trace Parser.","Add info() statements and run the job in production."],a:0,ex:"Batch code runs in the batch service (Batch.exe), not in the web server process w3wp.exe."},
+{id:"Q9",t:"tools",type:"single",q:"Users say that a specific sales posting scenario is slow. You need to find which X++ methods and SQL statements take the most time.\n\nWhich tool should you use?",o:["Performance timer only","Trace capture and Trace Parser","Best practice checker","Element designer"],a:1,ex:"Capture a trace of the scenario (Settings > Trace), then open it in Trace Parser to see call trees and SQL timings."},
+{id:"Q10",t:"tools",type:"order",q:"You need to move your code from a development environment to a Tier-2 sandbox. Put the steps in order.",items:["Build the code (for example, in an Azure DevOps pipeline).","Create a deployable package from the build.","Upload the deployable package to the LCS Asset library.","Apply the package to the sandbox environment."],ex:"Build → package → upload to the Asset library → apply (Maintain > Apply updates)."},
+{id:"Q11",t:"tools",type:"single",q:"You need to build deployable packages automatically every time code is checked in to Azure DevOps, without maintaining a dedicated build VM.\n\nWhat should you use?",o:["A Tier-1 build environment from LCS","Azure Pipelines with Microsoft-hosted agents and the Finance and operations NuGet packages / build tasks","A PowerShell script on your own laptop","The Data management workspace"],a:1,ex:"Microsoft-hosted agents with the compiler NuGet packages replace the old dedicated build VM."},
+{id:"Q12",t:"tools",type:"single",q:"After a build, where in Visual Studio do you review best-practice warnings for your model?",o:["Solution Explorer","Error List","Application Explorer","Properties window"],a:1,ex:"Best-practice violations appear as warnings or errors in the Error List."},
+// ---- AOT
+{id:"Q13",t:"aot",type:"single",q:"Ten different tables will store a \"Vendor rating code\". The label, help text and string length must be the same everywhere.\n\nWhat should you create first?",o:["A base enum","An extended data type (EDT)","A field group","A table map"],a:1,ex:"An EDT defines label, help text, size and relations once; every field based on it inherits them."},
+{id:"Q14",t:"aot",type:"match",q:"Match each form requirement to the correct form pattern.",p:["A form to maintain module parameters with many tabs/sections","A form to maintain a simple setup list with a few fields","A form for a main entity (like customers) with a list and a full details view"],c:["Details Master","Simple List","Table of Contents"],a:[2,1,0],ex:"Parameter forms use Table of Contents; small setup tables use Simple List; master data uses Details Master."},
+{id:"Q15",t:"aot",type:"single",q:"A header table has related line records. Users must NOT be able to delete a header if lines exist for it.\n\nWhich delete action should you use on the relation?",o:["None","Cascade","Restricted","Cascade + Restricted"],a:2,ex:"Restricted blocks the delete when related records exist. Cascade would delete the lines too."},
+{id:"Q16",t:"aot",type:"match",q:"Match each table to the correct TableGroup property value.",p:["A table that stores sales order lines","A table that stores customer master records","A table that stores one record of module setup values","A table that stores customer groups"],c:["Main","Transaction","Parameter","Group"],a:[1,0,2,3],ex:"Lines/postings = Transaction; master data = Main; one setup record = Parameter; categories = Group."},
+{id:"Q17",t:"aot",type:"match",q:"Match the menu item type to what it normally opens.",p:["Display menu item","Output menu item","Action menu item"],c:["A class (runs a process)","A form","A report"],a:[1,2,0],ex:"Display → form, Output → report, Action → class."},
+{id:"Q18",t:"aot",type:"single",q:"When a user opens the lookup (dropdown) of a field, you want to control which columns are shown.\n\nWhich field group should you set?",o:["AutoReport","AutoLookup","AutoIdentification","Overview"],a:1,ex:"AutoLookup defines the columns in the default lookup."},
+{id:"Q19",t:"aot",type:"single",q:"You need to make sure the combination of ItemId and InventLocationId is unique in a new table.\n\nWhat should you do?",o:["Create an index with AllowDuplicates = Yes.","Create an index with AllowDuplicates = No.","Add both fields to the AutoReport field group.","Set the Mandatory property on both fields."],a:1,ex:"A unique index (AllowDuplicates = No) is enforced by the database. You can also make it the alternate key."},
+{id:"Q20",t:"aot",type:"single",q:"You create a new base table Vehicle and two tables Car and Truck that share Vehicle's fields and add their own.\n\nWhat should you set?",o:["SupportInheritance = Yes on Vehicle, and Extends = Vehicle on Car and Truck","A table map between the three tables","A view that joins the three tables","TableType = TempDB on Vehicle"],a:0,ex:"Table inheritance uses SupportInheritance on the base table and Extends on the derived tables."},
+// ---- Code
+{id:"Q21",t:"code",type:"code",q:"You need to add logic that runs BEFORE the standard SalesTable.insert() method. Complete the code.",code:"[[[0]](tableStr(SalesTable))]\n[[1]] class SalesTable_Extension\n{\n    public void insert()\n    {\n        this.MyCustomField = \"X\";\n        [[2]] insert();\n    }\n}",b:[{o:["ExtensionOf","ExtendsOf","SubscribesTo"],a:0},{o:["public","final","abstract"],a:1},{o:["super","this","next"],a:2}],ex:"Chain of Command needs [ExtensionOf], a final class whose name ends in _Extension, and a call to next. Code placed before next runs before the standard logic."},
+{id:"Q22",t:"code",type:"single",q:"You need to stop a CustTable record from being saved when a custom condition is false, using an event handler (not Chain of Command).\n\nWhich event should you subscribe to?",o:["DataEventType::Inserted","DataEventType::ValidatedWrite","DataEventType::Deleted","FormEventType::Closing"],a:1,ex:"Use ValidatedWrite, cast the args to ValidateEventArgs and call parmValidateResult(false)."},
+{id:"Q23",t:"code",type:"yesno",q:"For each statement about Chain of Command (CoC), select Yes or No.",s:[["You can wrap public and protected methods.",true],["You can wrap private methods.",false],["In a wrapper method you must always call next, unless the base method is marked [Replaceable].",true],["An extension class can add new methods and new member variables.",true]],ex:"Private methods can't be wrapped. next must be called unconditionally except for [Replaceable] methods."},
+{id:"Q24",t:"code",type:"single",q:"You need to update the CustGroup field on about one million CustTable records in the fastest way.\n\nWhat should you use?",o:["A while select forupdate loop that calls update() on each record","update_recordset","A form data source refresh","A query run with QueryRun.next() and update()"],a:1,ex:"update_recordset is set-based (one SQL statement). It falls back to row-by-row if update() is overridden or events exist; skipDataMethods(true) can prevent that when it's safe."},
+{id:"Q25",t:"code",type:"code",q:"Complete the code to update one record safely.",code:"CustTable custTable;\n\n[[0]];\nselect [[1]] custTable\n    where custTable.AccountNum == \"US-001\";\ncustTable.CreditMax = 50000;\ncustTable.update();\n[[2]];",b:[{o:["ttsbegin","ttsabort","startTransaction"],a:0},{o:["firstonly","forupdate","crosscompany"],a:1},{o:["ttscommit","ttsend","commit"],a:0}],ex:"Records must be selected forupdate inside a ttsbegin / ttscommit block before update()."},
+{id:"Q26",t:"code",type:"yesno",q:"About exception handling in X++, select Yes or No for each statement.",s:[["Inside a transaction (ttsbegin), most exceptions are caught only by a try/catch outside the outermost transaction.",true],["UpdateConflict and DuplicateKeyException can be caught inside a transaction.",true],["The retry statement can be used in a catch block to run the try block again.",true]],ex:"All three are true. Use xSession::currentRetryCount() to limit retries."},
+{id:"Q27",t:"code",type:"match",q:"You build a batch process with the SysOperation framework. Match each class to its role.",p:["Data contract class","Service class","Controller class"],c:["Holds the business logic that runs","Holds the parameters shown in the dialog ([DataContractAttribute], [DataMemberAttribute])","Starts the operation and decides how it runs (synchronous, batch, etc.)"],a:[1,0,2],ex:"Contract = parameters, Service = logic, Controller = how and where it runs."},
+{id:"Q28",t:"code",type:"single",q:"You write a unit test class that extends SysTestCase.\n\nWhat must you add so a method is recognized as a test?",o:["Start the method name with \"check\"","Add the [SysTestMethod] attribute","Make the method static","Add the [Hookable(false)] attribute"],a:1,ex:"Test methods are marked with [SysTestMethod]."},
+{id:"Q29",t:"code",type:"code",q:"Complete the code that filters customers by customer group \"10\".",code:"Query query = new Query();\nQueryBuildDataSource qbds =\n    query.addDataSource([[0]](CustTable));\nqbds.addRange([[1]](CustTable, CustGroup))\n    .value([[2]](\"10\"));",b:[{o:["tableNum","tableStr","classNum"],a:0},{o:["fieldStr","fieldNum","fieldId"],a:1},{o:["queryValue","strFmt","any2Str"],a:0}],ex:"addDataSource and addRange take IDs (tableNum, fieldNum). queryValue escapes special characters in the range value."},
+{id:"Q30",t:"code",type:"single",q:"You need a new number sequence reference for a custom field in the Accounts receivable module.\n\nWhat should you do?",o:["Change the standard NumberSeqModuleCustomer class directly.","Use Chain of Command on NumberSeqModuleCustomer.loadModule() to add the new reference, then set up the reference.","Create a new number sequence table.","Hard-code the next number in the insert() method."],a:1,ex:"Extend loadModule() with CoC to register the reference, then generate or assign a sequence in the parameters form."},
+// ---- Reporting
+{id:"Q31",t:"report",type:"match",q:"Match each SSRS report component to its purpose.",p:["Report data provider (RDP) class","Data contract class","Controller class"],c:["Defines the report parameters","Fills the temporary table with data for the report","Runs the report and can change the contract or query before it runs"],a:[1,0,2],ex:"RDP extends SRSReportDataProviderBase; controller extends SrsReportRunController."},
+{id:"Q32",t:"report",type:"single",q:"An RDP class must process a large amount of data.\n\nWhich table type is recommended for the temporary table?",o:["Regular","InMemory","TempDB"],a:2,ex:"TempDB tables live in SQL Server, so they handle large data and joins better than InMemory tables."},
+{id:"Q33",t:"report",type:"single",q:"You changed the design of an SSRS report in Visual Studio. Users still see the old design.\n\nWhat should you do?",o:["Synchronize the database.","Deploy the report (for example, right-click > Deploy Reports).","Restart Visual Studio.","Refresh the data entity list."],a:1,ex:"Report designs must be deployed to the report server after building."},
+{id:"Q34",t:"report",type:"single",q:"Business users need to change the layout of a government electronic file (XML/TXT) many times a year, without a developer.\n\nWhat should you recommend?",o:["A new SSRS report","Electronic Reporting (ER)","A custom X++ class that writes the file","A Power BI report"],a:1,ex:"ER formats are configured by functional users and can be imported from Microsoft's repository."},
+{id:"Q35",t:"report",type:"single",q:"On a workspace, you need a tile that shows the number of open purchase orders.\n\nWhat should you do?",o:["Create a Tile element linked to a menu item and query, and show the count on the tile.","Create an SSRS report.","Create a new data entity.","Create a batch job that emails the count."],a:0,ex:"Count tiles use a Tile element with a menu item whose query defines the records counted."},
+{id:"Q36",t:"report",type:"single",q:"The analytics team needs Finance and operations table data in Azure Data Lake or Fabric in near real time for Power BI.\n\nWhat is the current recommended approach?",o:["Entity store with BYOD","Azure Synapse Link for Dataverse / Link to Microsoft Fabric","Export each table to Excel daily","SSRS subscriptions"],a:1,ex:"Export to Data Lake was deprecated; Synapse Link and Link to Fabric replace it."},
+// ---- Integration
+{id:"Q37",t:"integ",type:"multi",pick:2,q:"You created a data entity and need to call it from an external app using OData.\n\nWhich TWO properties must you set?",o:["IsPublic = Yes","PublicEntityName and PublicCollectionName","TableType = TempDB","DataManagementEnabled = No"],a:[0,1],ex:"Only public entities are exposed at /data/<PublicCollectionName>."},
+{id:"Q38",t:"integ",type:"order",q:"You create a custom service. Put the steps in order.",items:["Create a service class with public methods (operations).","Create a Service element that points to the class and add the operations.","Create a Service group and add the service to it.","Build, and call it at /api/services/<group>/<service>/<operation>."],ex:"Class → Service → Service group → build and call the JSON endpoint."},
+{id:"Q39",t:"integ",type:"single",q:"An external system must be notified every time a vendor invoice is posted. The solution should use a standard, low-code mechanism.\n\nWhat should you use?",o:["Business events (for example, to Azure Service Bus or Power Automate)","A batch job that runs every minute and checks for new invoices","SSRS email subscriptions","Database triggers in SQL"],a:0,ex:"Business events push a message to an endpoint when a business process happens. Polling and SQL triggers are not supported patterns."},
+{id:"Q40",t:"integ",type:"single",q:"Customer records must be kept in sync in near real time, both ways, between Finance and operations and Dataverse (Dynamics 365 Sales).\n\nWhat should you use?",o:["Virtual entities only","Dual-write","Recurring data jobs once a day","BYOD"],a:1,ex:"Dual-write copies data both ways in near real time. Virtual entities read data in place without copying."},
+{id:"Q41",t:"integ",type:"single",q:"A partner sends sales order headers and lines together in ONE XML file. You need one entity to import both.\n\nWhat should you create?",o:["Two separate data entities","A composite data entity","An aggregate measurement","A table map"],a:1,ex:"Composite entities group header and line entities for one XML document (XML format only)."},
+{id:"Q42",t:"integ",type:"single",q:"An external application drops a file every hour that must be imported through the Data management framework, without manual steps.\n\nWhat should you use?",o:["Recurring integrations (recurring data jobs)","Excel add-in","Office templates","A manual import project each time"],a:0,ex:"Recurring integrations schedule data jobs that receive files through a REST endpoint."},
+{id:"Q43",t:"integ",type:"order",q:"An external app must call Finance and operations OData securely. Put the steps in order.",items:["Register an app in Microsoft Entra ID and create a secret or certificate.","In Finance and operations, add the app's client ID on the Microsoft Entra applications page and map it to a user.","The app gets an OAuth token from Microsoft Entra ID.","The app calls the OData endpoint with the token."],ex:"The F&O user mapped to the app decides what data the app can access."},
+// ---- Security & performance
+{id:"Q44",t:"sec",type:"order",q:"Order the security elements from HIGHEST to LOWEST level.",items:["Role","Duty","Privilege","Permission / entry point (menu item, table, etc.)"],ex:"Users get roles; roles contain duties; duties contain privileges; privileges grant permissions on entry points."},
+{id:"Q45",t:"sec",type:"single",q:"You created a new form and display menu item. Warehouse clerks need view-only access.\n\nFollowing best practice, what should you do?",o:["Give all clerks the System administrator role.","Create a privilege with the menu item as an entry point (Read access), add it to a duty, and add the duty to the clerk role.","Add the menu item directly to the user in the Users form.","Turn off security on the form."],a:1,ex:"Least privilege through the Role → Duty → Privilege chain."},
+{id:"Q46",t:"sec",type:"single",q:"Users must only see purchase orders for the sites they are assigned to.\n\nWhich feature should you use?",o:["Field group","Extensible Data Security (XDS) policy","Configuration key","Record-level caching"],a:1,ex:"XDS filters rows with a policy query on a primary table, applied to constrained tables."},
+{id:"Q47",t:"sec",type:"multi",pick:3,q:"Which practices improve X++ query performance?",o:["Select only the fields you need (field lists).","Use firstonly when you need only one record.","Use exists join instead of a nested while select when you only check that related records exist.","Call select inside a loop for every line.","Disable all indexes on the table."],a:[0,1,2],ex:"Fewer columns, fewer rows and fewer round trips. Selects inside loops cause many round trips."},
+{id:"Q48",t:"sec",type:"single",q:"You need to insert 50,000 records into a table from X++ efficiently, where each row has different values.\n\nWhat should you use?",o:["insert() inside a while loop","RecordInsertList (or RecordSortedList)","A form data source","update_recordset"],a:1,ex:"RecordInsertList sends inserts to the database in batches."},
+{id:"Q49",t:"sec",type:"single",q:"A new feature you built must only appear when a specific configuration is turned on.\n\nWhich element should you use on the fields and menu items?",o:["Security key","Configuration key","Field group","Label file"],a:1,ex:"Configuration keys turn features on and off. Security keys were the old AX 2012 security model."},
+{id:"Q50",t:"sec",type:"single",q:"A table is read very often by its primary key and its records rarely change. You need to reduce database calls.\n\nWhich table property should you set?",o:["CacheLookup","TableGroup","SaveDataPerCompany","CreatedBy"],a:0,ex:"CacheLookup (for example Found or EntireTable) caches records on the server."},
+// ---- Case
+{id:"CS1",t:"case",type:"single",q:"Which solution meets R1 and R6 with the least effort?",o:["A new base enum QualityGrade, a table extension on InventTable with a new field, and a form extension to show it","Overlayer InventTable and the Released products form","A new table and a new form only","A data entity only"],a:0,ex:"Enum + table extension + form extension adds the field without changing Microsoft code (R6)."},
+{id:"CS2",t:"case",type:"single",q:"Which solution meets R2?",o:["A custom business event that fires when the production order is ended","A daily batch job","An SSRS report emailed to the WMS","Dual-write"],a:0,ex:"Business events notify external systems immediately when the process happens."},
+{id:"CS3",t:"case",type:"single",q:"Which solution meets R3?",o:["Recurring integration using a data entity for product receipts","Users import the file manually in Excel","An Electronic Reporting format","A virtual entity"],a:0,ex:"Recurring integrations import files automatically on a schedule."},
+{id:"CS4",t:"case",type:"single",q:"Which solution meets R4?",o:["Give inspectors the Product information manager role","Create a new role with a duty and privilege that give Read access to Released products and Update only where needed, without Create access","Use an XDS policy only","Give inspectors System administrator for one day"],a:1,ex:"A custom least-privilege role. XDS filters rows, not actions like create or update."},
+{id:"CS5",t:"case",type:"single",q:"Which solution meets R5?",o:["An SSRS report with an RDP class, a contract class with ProductionOrderId and language parameters, and a controller","A Power BI dashboard","A workspace tile","A business event"],a:0,ex:"A printable, parameterized document per record is an SSRS report."}
+];
+const MAIN_N=Q.findIndex(q=>q.t==="case");
+const DURATION=100*60;
+const KEY="mb500-practice-v1";
+const L="ABCDEFG";
+
+let S=load()||fresh();
+let ui={view:"q",confirm:null,filter:"all"};
+
+function fresh(){return{phase:"intro",idx:0,start:0,end:0,ans:{},touched:{},flags:{},orderInit:{}}}
+function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function shuffleIdx(n){
+  const a=[...Array(n).keys()];
+  do{for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}while(a.every((v,i)=>v===i));
+  return a;
+}
+function startExam(){
+  S=fresh();S.phase="main";S.start=Date.now();
+  Q.forEach(q=>{
+    if(q.type==="order"){S.orderInit[q.id]=shuffleIdx(q.items.length);S.ans[q.id]=S.orderInit[q.id].slice()}
+    if(q.type==="yesno")S.ans[q.id]=q.s.map(()=>null);
+    if(q.type==="match")S.ans[q.id]=q.p.map(()=>null);
+    if(q.type==="code")S.ans[q.id]=q.b.map(()=>null);
+    if(q.type==="multi")S.ans[q.id]=[];
+  });
+  ui={view:"q",confirm:null,filter:"all"};save();render();
+}
+function answered(q){
+  const a=S.ans[q.id];
+  if(a==null)return false;
+  if(q.type==="single")return true;
+  if(q.type==="multi")return a.length>0;
+  if(q.type==="order")return !!S.touched[q.id];
+  return a.every(x=>x!=null);
+}
+function scoreQ(q){
+  const a=S.ans[q.id];
+  if(a==null)return 0;
+  switch(q.type){
+    case "single":return a===q.a?1:0;
+    case "multi":return a.length===q.a.length&&q.a.every(x=>a.includes(x))?1:0;
+    case "order":return a.every((v,i)=>v===i)?1:0;
+    case "yesno":return q.s.filter((s,i)=>a[i]===s[1]).length/q.s.length;
+    case "match":return q.a.filter((x,i)=>a[i]===x).length/q.a.length;
+    case "code":return q.b.filter((b,i)=>a[i]===b.a).length/q.b.length;
+  }
+}
+function remaining(){return Math.max(0,DURATION-Math.floor((Date.now()-S.start)/1000))}
+function fmtTime(s){const m=Math.floor(s/60),x=s%60;return String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")}
+
+function range(){return S.phase==="case"?[MAIN_N,Q.length]:[0,MAIN_N]}
+
+// ---------- render
+const app=document.getElementById("app"),actions=document.getElementById("actions"),actionsInner=document.getElementById("actionsInner");
+function render(){
+  const timer=document.getElementById("timer"),counter=document.getElementById("counter");
+  const live=S.phase==="main"||S.phase==="case";
+  timer.hidden=!live;
+  if(live){tick()}
+  counter.textContent=live&&ui.view==="q"?`Question ${S.idx+1} of ${Q.length}`:(live?"Review":"");
+  if(S.phase==="intro")return renderIntro();
+  if(S.phase==="results")return renderResults();
+  if(ui.view==="review")return renderReview();
+  renderQuestion();
+}
+
+function renderIntro(){
+  actions.hidden=true;
+  const counts={};Q.forEach(q=>counts[q.t]=(counts[q.t]||0)+1);
+  app.innerHTML=`<div class="stack">
+    <div class="stack" style="gap:8px">
+      <span class="eyebrow">Practice exam · not official Microsoft content</span>
+      <h1>MB-500: Finance and Operations Apps Developer</h1>
+      <p class="muted" style="max-width:65ch">Original practice questions that follow the real exam's format, question types and topic weighting. They are not taken from the real exam.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>${Q.length}</b><span>questions (real exam: 40–60)</span></div>
+      <div class="fact"><b>100 min</b><span>time limit</span></div>
+      <div class="fact"><b>700</b><span>passing score out of 1000</span></div>
+      <div class="fact"><b>2</b><span>sections: main + case study</span></div>
+    </div>
+    <div class="card stack">
+      <h2>How this exam works</h2>
+      <ul class="plain">
+        <li>Answer the main section first. You can move back and forth and mark questions for review.</li>
+        <li>When you submit the main section, you <b>cannot return</b> to it. Then the case study starts.</li>
+        <li>The case study is a long scenario with ${Q.length-MAIN_N} questions, like the real exam.</li>
+        <li>Matching, Yes/No and code questions get partial credit. Multiple-answer and ordering questions need every part right.</li>
+        <li>The timer keeps running if you close the page. Your answers are saved in this browser.</li>
+        <li>On the real exam you can open Microsoft Learn. Here, try it closed-book.</li>
+      </ul>
+    </div>
+    <div class="card stack">
+      <h2>Topics covered</h2>
+      <div class="tablebox"><table><thead><tr><th>Skill area</th><th>Exam weight</th><th class="num">Questions here</th></tr></thead><tbody>
+      ${Object.keys(TOPICS).map(k=>`<tr><td>${TOPICS[k].n}</td><td>${TOPICS[k].w}</td><td class="num">${counts[k]||0}</td></tr>`).join("")}
+      </tbody></table></div>
+    </div>
+    <div class="row"><button class="primary" id="go">Start exam</button><span class="muted">The 100-minute timer starts now.</span></div>
+  </div>`;
+  document.getElementById("go").onclick=startExam;
+}
+
+function qHeader(q,i){
+  const pick=q.type==="multi"?` · choose ${q.pick}`:"";
+  return `<div class="row" style="justify-content:space-between"><span class="eyebrow">Question ${i+1} · ${esc(TOPICS[q.t].n)}</span><span class="qtype">${TYPE_LABEL[q.type]}${pick}</span></div>`;
+}
+function scenarioHTML(open){
+  return `<details class="scenario" ${open?"open":""}><summary>Case study: Contoso Fabrication (scenario)</summary><div class="body">
+  <p><b>Background.</b> Contoso Fabrication makes metal parts and uses Dynamics 365 Finance and Supply Chain Management in the cloud.</p>
+  <p><b>Current environment.</b> One production environment, one Tier-2 sandbox and three developer environments. Source code is in Azure DevOps. A third-party warehouse system (WMS) runs on-premises.</p>
+  <div><b>Requirements</b><ul class="plain" style="margin-top:4px">
+  <li>R1. Add a Quality grade field (values A, B, C) to released products, shown on the Released products form.</li>
+  <li>R2. When a production order is ended, the WMS must be notified immediately.</li>
+  <li>R3. The WMS sends product receipt files every 30 minutes; they must be imported automatically.</li>
+  <li>R4. Quality inspectors must only edit Quality grade and view released products. They must not create products.</li>
+  <li>R5. A printable Quality certificate is needed per production order, with parameters for order number and language.</li>
+  <li>R6. Changes must not block future Microsoft updates.</li></ul></div>
+  </div></details>`;
+}
+
+function renderQuestion(){
+  const q=Q[S.idx],a=S.ans[q.id];let body="";
+  if(q.type==="single"||q.type==="multi"){
+    const multi=q.type==="multi";
+    body=`<div class="opts">${q.o.map((o,i)=>{const sel=multi?a.includes(i):a===i;
+      return `<label class="opt ${sel?"sel":""}"><input type="${multi?"checkbox":"radio"}" name="o" id="o${i}" data-i="${i}" ${sel?"checked":""}><span class="l">${L[i]}.</span><span>${esc(o)}</span></label>`}).join("")}</div>`;
+  }else if(q.type==="order"){
+    body=`<p class="muted" style="font-size:14px">Use the arrows to move each step into the correct order (first at the top).</p>
+    <ol class="order">${a.map((it,pos)=>`<li><span class="pos">${pos+1}</span><span class="t">${esc(q.items[it])}</span>
+      <button data-up="${pos}" aria-label="Move up" ${pos===0?"disabled":""}>↑</button><button data-down="${pos}" aria-label="Move down" ${pos===a.length-1?"disabled":""}>↓</button></li>`).join("")}</ol>`;
+  }else if(q.type==="yesno"){
+    body=`<div class="yn"><div class="h">Statement</div><div class="h c">Yes</div><div class="h c">No</div>
+    ${q.s.map((s,i)=>`<div>${esc(s[0])}</div>
+      <div class="c"><input type="radio" name="yn${i}" id="y${i}" data-yn="${i}" value="1" aria-label="Yes" ${a[i]===true?"checked":""}></div>
+      <div class="c"><input type="radio" name="yn${i}" id="n${i}" data-yn="${i}" value="0" aria-label="No" ${a[i]===false?"checked":""}></div>`).join("")}</div>`;
+  }else if(q.type==="match"){
+    body=`<div class="match">${q.p.map((p,i)=>`<div class="m"><span>${esc(p)}</span>
+      <select id="m${i}" data-m="${i}"><option value="">Select…</option>${q.c.map((c,j)=>`<option value="${j}" ${a[i]===j?"selected":""}>${esc(c)}</option>`).join("")}</select></div>`).join("")}</div>`;
+  }else if(q.type==="code"){
+    let html=esc(q.code);
+    q.b.forEach((b,i)=>{html=html.replace(`[[${i}]]`,`<select id="b${i}" data-b="${i}" aria-label="Blank ${i+1}"><option value="">▾ ${i+1}</option>${b.o.map((o,j)=>`<option value="${j}" ${a[i]===j?"selected":""}>${esc(o)}</option>`).join("")}</select>`)});
+    body=`<pre class="code">${html}</pre>`;
+  }
+  app.innerHTML=`<div class="stack">
+    ${q.t==="case"?scenarioHTML(window.innerWidth>700):""}
+    <div class="card stack">${qHeader(q,S.idx)}<p class="qtext">${esc(q.q)}</p>${body}</div>
+  </div>`;
+  bindQuestion(q);
+  renderActions();
+}
+function bindQuestion(q){
+  const a=S.ans[q.id];
+  app.querySelectorAll("input[data-i]").forEach(el=>el.onchange=()=>{
+    const i=+el.dataset.i;
+    if(q.type==="single")S.ans[q.id]=i;
+    else{const set=new Set(S.ans[q.id]);el.checked?set.add(i):set.delete(i);S.ans[q.id]=[...set].sort()}
+    save();renderQuestion();
+  });
+  app.querySelectorAll("[data-up],[data-down]").forEach(el=>el.onclick=()=>{
+    const p=el.dataset.up!=null?+el.dataset.up:+el.dataset.down,t=el.dataset.up!=null?p-1:p+1;
+    [a[p],a[t]]=[a[t],a[p]];S.touched[q.id]=true;save();renderQuestion();
+    const btn=app.querySelector(el.dataset.up!=null?`[data-up="${t}"]`:`[data-down="${t}"]`);if(btn&&!btn.disabled)btn.focus();
+  });
+  app.querySelectorAll("[data-yn]").forEach(el=>el.onchange=()=>{a[+el.dataset.yn]=el.value==="1";save();renderActions()});
+  app.querySelectorAll("[data-m]").forEach(el=>el.onchange=()=>{a[+el.dataset.m]=el.value===""?null:+el.value;save();renderActions()});
+  app.querySelectorAll("[data-b]").forEach(el=>el.onchange=()=>{a[+el.dataset.b]=el.value===""?null:+el.value;save();renderActions()});
+}
+function renderActions(){
+  actions.hidden=false;
+  const q=Q[S.idx],[lo,hi]=range(),fl=!!S.flags[q.id];
+  actionsInner.innerHTML=`<button id="prev" ${S.idx<=lo?"disabled":""}>← Previous</button>
+    <button id="flag" class="${fl?"flagged":""}" aria-pressed="${fl}">${fl?"Marked for review":"Mark for review"}</button>
+    <div class="spacer"></div>
+    <button id="rev">Review</button>
+    <button id="next" class="primary">${S.idx>=hi-1?"Review section →":"Next →"}</button>`;
+  document.getElementById("prev").onclick=()=>{S.idx--;save();render();window.scrollTo(0,0)};
+  document.getElementById("flag").onclick=()=>{S.flags[q.id]=!fl;save();renderActions()};
+  document.getElementById("rev").onclick=()=>{ui.view="review";ui.confirm=null;render();window.scrollTo(0,0)};
+  document.getElementById("next").onclick=()=>{if(S.idx>=hi-1){ui.view="review";ui.confirm=null}else S.idx++;save();render();window.scrollTo(0,0)};
+}
+
+function renderReview(){
+  const [lo,hi]=range(),list=Q.slice(lo,hi);
+  const un=list.filter(q=>!answered(q)).length,fl=list.filter(q=>S.flags[q.id]).length;
+  const isCase=S.phase==="case";
+  app.innerHTML=`<div class="stack">
+    <div class="stack" style="gap:6px"><span class="eyebrow">${isCase?"Case study":"Main section"} · review</span>
+    <h2>${list.length-un} of ${list.length} answered${fl?` · ${fl} marked for review`:""}</h2>
+    <p class="muted">Select a question to go back to it.</p></div>
+    <div class="legend"><span><i class="a"></i>Answered</span><span><i></i>Not answered</span><span><i class="f"></i>Marked for review</span></div>
+    <div class="grid">${list.map((q,k)=>{const i=lo+k;return `<button class="cell ${answered(q)?"ans":""} ${S.flags[q.id]?"flag":""}" data-go="${i}" aria-label="Question ${i+1}">${i+1}</button>`}).join("")}</div>
+    <div id="confirmBox"></div>
+  </div>`;
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{S.idx=+b.dataset.go;ui.view="q";save();render();window.scrollTo(0,0)});
+  actions.hidden=false;
+  actionsInner.innerHTML=`<button id="back">← Back to questions</button><div class="spacer"></div>
+    <button class="primary" id="submit">${isCase?"Finish exam":"Submit section and start case study"}</button>`;
+  document.getElementById("back").onclick=()=>{ui.view="q";render()};
+  document.getElementById("submit").onclick=()=>{
+    const box=document.getElementById("confirmBox");
+    box.innerHTML=`<div class="notice"><p><b>${isCase?"Finish the exam?":"Submit the main section?"}</b> ${un?`You have ${un} unanswered question${un>1?"s":""}. `:""}${isCase?"You'll see your results next.":"You can't come back to these questions after you submit."}</p>
+      <div class="row"><button class="primary" id="yes">${isCase?"Finish and see results":"Submit section"}</button><button id="no">Keep working</button></div></div>`;
+    document.getElementById("no").onclick=()=>{box.innerHTML=""};
+    document.getElementById("yes").onclick=()=>{
+      if(isCase)finish();else{S.phase="case";S.idx=MAIN_N;ui.view="q";save();render();window.scrollTo(0,0)}
+    };
+    box.scrollIntoView({block:"nearest"});
+  };
+}
+
+function finish(){S.phase="results";S.end=Math.min(Date.now(),S.start+DURATION*1000);ui.view="q";ui.filter="all";save();render();window.scrollTo(0,0)}
+
+function fmtAns(q,a,correct){
+  const v=correct?null:a;
+  switch(q.type){
+    case "single":{const i=correct?q.a:v;return i==null?"—":`${L[i]}. ${q.o[i]}`}
+    case "multi":{const s=correct?q.a:v;return s&&s.length?s.map(i=>`${L[i]}. ${q.o[i]}`).join("\n"):"—"}
+    case "order":{if(!correct&&!S.touched[q.id])return "— (not reordered)";const s=correct?q.items.map((_,i)=>i):v;return s.map((it,p)=>`${p+1}. ${q.items[it]}`).join("\n")}
+    case "yesno":return q.s.map((s,i)=>{const x=correct?s[1]:v[i];return `${i+1}) ${x==null?"—":x?"Yes":"No"}`}).join("   ")}
+    case "match":return q.p.map((p,i)=>{const x=correct?q.a[i]:v[i];return `${p} → ${x==null?"—":q.c[x]}`}).join("\n")}
+    case "code":return q.b.map((b,i)=>{const x=correct?b.a:v[i];return `Blank ${i+1}: ${x==null?"—":b.o[x]}`}).join("   ")}
+  }
+}
+
+function renderResults(){
+  actions.hidden=true;
+  const sc=Q.map(scoreQ),total=sc.reduce((x,y)=>x+y,0),scaled=Math.round(total/Q.length*1000),pass=scaled>=700;
+  const used=Math.round((S.end-S.start)/1000);
+  const topics=Object.keys(TOPICS).map(k=>{const idx=Q.map((q,i)=>q.t===k?i:-1).filter(i=>i>=0);const s=idx.reduce((x,i)=>x+sc[i],0);return{k,n:idx.length,s,p:idx.length?s/idx.length:0}});
+  const status=i=>sc[i]===1?"right":sc[i]===0?"wrong":"part";
+  const nWrong=sc.filter(x=>x===0).length,nPart=sc.filter(x=>x>0&&x<1).length;
+  const weak=topics.filter(t=>t.p<0.7).sort((x,y)=>x.p-y.p);
+  const shown=Q.map((q,i)=>i).filter(i=>ui.filter==="all"||(ui.filter==="wrong"&&sc[i]<1));
+  app.innerHTML=`<div class="stack">
+    <span class="eyebrow">Your result</span>
+    <div class="card stack">
+      <div class="score"><div class="big">${scaled}<small> / 1000</small></div>
+        <div class="stack" style="gap:6px"><span class="pill ${pass?"pass":"fail"}">${pass?"Pass":"Not yet"}</span>
+        <span class="muted">Passing score: 700 · ${total.toFixed(1)} of ${Q.length} points · time used ${fmtTime(Math.min(used,DURATION))}</span></div></div>
+      <p class="muted" style="font-size:13px">Microsoft scales real exam scores differently, so treat this as a guide, not a prediction.</p>
+      ${weak.length?`<p><b>Study next:</b> ${weak.map(t=>esc(TOPICS[t.k].n)).join(", ")}.</p>`:`<p><b>Every topic is at 70% or above.</b> You look ready to book the real exam.</p>`}
+    </div>
+    <div class="card stack"><h2>Score by topic</h2>
+      <div class="tablebox"><table><thead><tr><th>Skill area</th><th class="num">Score</th><th style="width:30%"></th></tr></thead><tbody>
+      ${topics.map(t=>`<tr><td>${esc(TOPICS[t.k].n)}</td><td class="num">${t.s.toFixed(1)} / ${t.n} · ${Math.round(t.p*100)}%</td><td><div class="bar ${t.p<0.7?"weak":""}"><span style="width:${Math.round(t.p*100)}%"></span></div></td></tr>`).join("")}
+      </tbody></table></div></div>
+    <div class="stack">
+      <div class="row" style="justify-content:space-between"><h2>Answer review</h2>
+        <div class="seg"><button id="fAll" class="${ui.filter==="all"?"on":""}">All (${Q.length})</button><button id="fWrong" class="${ui.filter==="wrong"?"on":""}">Wrong or partial (${nWrong+nPart})</button></div></div>
+      ${shown.length?shown.map(i=>{const q=Q[i],st=status(i);return `<div class="rev ${st}">
+        <div class="row" style="justify-content:space-between"><span class="eyebrow">Question ${i+1} · ${esc(TOPICS[q.t].n)}</span>
+        <span class="tag ${st}">${st==="right"?"Correct":st==="wrong"?"Wrong":`Partial · ${Math.round(sc[i]*100)}%`}</span></div>
+        <p class="qtext" style="font-size:15px">${esc(q.q)}</p>
+        <dl class="kv"><dt>Your answer</dt><dd>${esc(fmtAns(q,S.ans[q.id],false))}</dd><dt>Correct</dt><dd>${esc(fmtAns(q,null,true))}</dd></dl>
+        <div class="ex">${esc(q.ex)}</div></div>`}).join(""):`<p class="muted">No wrong or partial answers.</p>`}
+    </div>
+    <div class="row" id="restartRow"><button id="restart">Retake the exam</button></div>
+  </div>`;
+  document.getElementById("fAll").onclick=()=>{ui.filter="all";renderResults()};
+  document.getElementById("fWrong").onclick=()=>{ui.filter="wrong";renderResults()};
+  document.getElementById("restart").onclick=()=>{
+    document.getElementById("restartRow").innerHTML=`<div class="notice"><p>Start over? This clears your answers and result.</p><div class="row"><button class="primary" id="ry">Start over</button><button id="rn">Cancel</button></div></div>`;
+    document.getElementById("ry").onclick=()=>{S=fresh();save();render();window.scrollTo(0,0)};
+    document.getElementById("rn").onclick=()=>renderResults();
+  };
+}
+
+function tick(){
+  if(!(S.phase==="main"||S.phase==="case"))return;
+  const r=remaining(),el=document.getElementById("timer");
+  el.textContent=fmtTime(r);el.classList.toggle("low",r<600);
+  el.setAttribute("aria-label",`Time remaining ${Math.floor(r/60)} minutes`);
+  if(r<=0)finish();
+}
+setInterval(tick,1000);
+render();
+</script>
+</body>
+</html>
