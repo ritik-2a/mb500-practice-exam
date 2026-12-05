@@ -447,9 +447,9 @@ function fmtAns(q,a,correct){
     case "single":{const i=correct?q.a:v;return i==null?"—":`${L[i]}. ${q.o[i]}`}
     case "multi":{const s=correct?q.a:v;return s&&s.length?s.map(i=>`${L[i]}. ${q.o[i]}`).join("\n"):"—"}
     case "order":{if(!correct&&!S.touched[q.id])return "— (not reordered)";const s=correct?q.items.map((_,i)=>i):v;return s.map((it,p)=>`${p+1}. ${q.items[it]}`).join("\n")}
-    case "yesno":return q.s.map((s,i)=>{const x=correct?s[1]:v[i];return `${i+1}) ${x==null?"—":x?"Yes":"No"}`}).join("   ")}
-    case "match":return q.p.map((p,i)=>{const x=correct?q.a[i]:v[i];return `${p} → ${x==null?"—":q.c[x]}`}).join("\n")}
-    case "code":return q.b.map((b,i)=>{const x=correct?b.a:v[i];return `Blank ${i+1}: ${x==null?"—":b.o[x]}`}).join("   ")}
+    case "yesno":return q.s.map((s,i)=>{const x=correct?s[1]:v[i];return `${i+1}) ${x==null?"—":x?"Yes":"No"}`}).join("   ");
+    case "match":return q.p.map((p,i)=>{const x=correct?q.a[i]:v[i];return `${p} → ${x==null?"—":q.c[x]}`}).join("\n");
+    case "code":return q.b.map((b,i)=>{const x=correct?b.a:v[i];return `Blank ${i+1}: ${x==null?"—":b.o[x]}`}).join("   ");
   }
 }
 
